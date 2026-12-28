@@ -1,0 +1,42 @@
+{
+  "encoder": "BAAI/bge-base-en-v1.5",
+  "encoder_backend": "sentence-transformers",
+  "cache_dir": "cache",
+  "reader": {
+    "kind": "llm",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "base_url": "http://localhost:8000/v1"
+  },
+  "judge": {
+    "model": "gpt-4o-2024-08-06",
+    "base_url": "https://api.openai.com/v1"
+  },
+  "annotator": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "base_url": "http://localhost:8000/v1"
+  },
+  "fence": {
+    "tau": 0.05,
+    "budgets": [
+      3,
+      4,
+      5
+    ],
+    "nominal_budget": 4,
+    "capacity": 8,
+    "delta": 0.01,
+    "pooling": "max",
+    "max_rounds": 30,
+    "restarts": 3,
+    "cohesion_weight": 0.001
+  },
+  "mining": {
+    "samples": 16,
+    "sigma": 0.05,
+    "context_size": 32,
+    "max_calls": 400,
+    "seed": 0
+  },
+  "dataset": "longmemeval",
+  "data_path": "data/longmemeval_s.json"
+}
